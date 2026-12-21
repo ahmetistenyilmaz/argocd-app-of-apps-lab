@@ -15,6 +15,7 @@ spec:
           - env: dev
           - env: test
           - env: prod
+          - env: staging
 
   template:
     metadata:
