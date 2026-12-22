@@ -1,0 +1,30 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: git-generator-appset
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+
+  generators:
+    - git:
+        repoURL: https://github.com/ahmetistenyilmaz/kubernetes-kustomize-lab.git
+        revision: HEAD
+        directories:
+          - path: overlays/*
+
+  template:
+    metadata:
+      name: 'git-{{.path.basename}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/ahmetistenyilmaz/kubernetes-kustomize-lab.git
+        targetRevision: HEAD
+        path: '{{.path.path}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{.path.basename}}'
